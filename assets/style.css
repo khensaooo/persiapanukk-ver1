@@ -1,0 +1,330 @@
+/* assets/css/style.css */
+
+/* --- RESET & BASE --- */
+/* Reset default browser style dan set font dasar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f9; /* Abu-abu muda lembut */
+  color: #333;
+  line-height: 1.6;
+  height: 100vh;
+  overflow: hidden; /* Mencegah double scrollbar */
+}
+
+/* --- LAYOUT DASHBOARD (SIDEBAR + CONTENT) --- */
+/* Wrapper utama dashboard */
+.dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar Kiri */
+.sidebar {
+  width: 260px;
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  flex-shrink: 0; /* Sidebar tidak mengecil */
+}
+
+/* Area Konten Utama */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto; /* Scroll hanya di konten utama */
+  position: relative;
+}
+
+/* --- SIDEBAR ELEMENTS --- */
+/* Logo sekolah/komunitas */
+.logo-area {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.logo-area img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+.logo-area h3 {
+  color: #1976d2;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Info user di sidebar */
+.user-info {
+  background: #eef2f7;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.user-info strong {
+  display: block;
+  color: #555;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+.user-info span {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #1976d2;
+}
+
+/* Link navigasi sidebar */
+.nav-link {
+  display: block;
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  text-decoration: none;
+  color: #555;
+  border-radius: 8px;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+.nav-link:hover,
+.nav-link.active {
+  background: #e3f2fd;
+  color: #1976d2;
+  transform: translateX(5px);
+}
+
+/* Tombol logout di sidebar */
+.logout-btn {
+  margin-top: auto; /* Dorong ke bawah */
+  color: #dc3545;
+  font-weight: bold;
+}
+.logout-btn:hover {
+  background: #ffeaea;
+  color: #c82333;
+}
+
+/* --- HEADER & FILTER SECTION --- */
+/* Header dengan aksi & filter */
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+.filter-container {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+.search-box {
+  flex: 2;
+}
+.filter-box {
+  flex: 1;
+}
+
+/* Input filter & search */
+.form-control {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.3s;
+}
+.form-control:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+/* --- TABLE STYLING --- */
+/* Tabel alumni */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+}
+.styled-table thead tr {
+  background-color: #1976d2;
+  color: #ffffff;
+  text-align: left;
+}
+.styled-table th,
+.styled-table td {
+  padding: 15px;
+  vertical-align: middle;
+}
+.styled-table tbody tr {
+  border-bottom: 1px solid #eeeeee;
+  transition: 0.2s;
+}
+.styled-table tbody tr:last-of-type {
+  border-bottom: 2px solid #1976d2;
+}
+.styled-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* Badge Jurusan */
+.badge {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  display: inline-block;
+}
+
+/* Foto Profil Kecil di Tabel */
+.profile-thumb {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+/* --- ALERT FLASH MESSAGE --- */
+/* Pesan flash sukses/error */
+.alert-flash {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  color: white;
+  animation: slideDown 0.5s ease;
+}
+.bg-success {
+  background-color: #28a745;
+}
+.bg-error {
+  background-color: #dc3545;
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- BUTTONS --- */
+/* Tombol utama */
+.btn-primary {
+  padding: 10px 20px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: #1565c0;
+}
+
+/* Tombol kecil */
+.btn-sm {
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: white;
+  font-size: 0.8em;
+  margin-right: 5px;
+  display: inline-block;
+}
+.btn-success {
+  background-color: #28a745;
+}
+.btn-danger {
+  background-color: #dc3545;
+}
+.btn-warning {
+  background-color: #ffc107;
+  color: #333;
+}
+
+/* --- PROFILE PAGE SPECIFIC --- */
+/* Container profil */
+.container-profile {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+/* Aturan untuk layar kecil */
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+  }
+  .main-content {
+    padding: 15px;
+  }
+  .header-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .filter-container {
+    flex-direction: column;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .styled-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
